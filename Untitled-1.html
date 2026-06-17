@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <!-- Importing a cute font -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* NEW THEME COLORS */
+            --primary-color: #ffd700; /* Gold */
+            --bg-color: #0f172a;      /* Deep Midnight Blue */
+            --text-color: #f8fafc;    /* Off-white */
+            --card-bg: #1e293b;       /* Slightly lighter blue for cards */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* --- Start Screen (Overlay) --- */
+        #start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease;
+        }
+
+        .enter-btn {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .enter-btn:hover {
+            background: var(--primary-color);
+            color: var(--bg-color);
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+        }
+
+        /* --- Main Content --- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            opacity: 0; /* Hidden initially */
+            transition: opacity 2s ease;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            margin-top: 50px;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .photo-frame {
+            width: 250px;
+            height: 250px;
+            margin: 30px auto;
+            border-radius: 50%;
+            border: 4px solid var(--primary-color);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin: 30px 0;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .wishes-section {
+            margin: 40px 0;
+        }
+
+        .wishes-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .wish-card {
+            background: var(--card-bg);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary-color);
+            text-align: left;
+            transition: transform 0.3s ease;
+        }
+
+        .wish-card:hover {
+            transform: translateX(10px);
+        }
+
+        .reasons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .reason-card {
+            background: var(--card-bg);
+            padding: 15px 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            font-weight: 500;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .reason-card:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- Music Player --- */
+        .music-player {
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        /* --- Confetti Canvas --- */
+        #confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            h1 { font-size: 3rem; }
+            .photo-frame { width: 200px; height: 200px; }
+            .wish-card { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Start Screen (Click to enter) -->
+    <div id="start-screen">
+        <button class="enter-btn" onclick="startParty()">Click for a Surprise 💌</button>
+    </div>
+
+    <!-- 2. Confetti Canvas -->
+    <canvas id="confetti"></canvas>
+
+    <!-- 3. Main Content -->
+    <div class="container" id="main-content">
+        
+        <h1>Happy Birthday, [Her Name]! 🎂</h1>
+
+        <!-- PHOTO SECTION: Replace src with her photo -->
+        <div class="photo-frame">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Her Photo">
+        </div>
+
+        <div class="message">
+            <p>
+                <strong>My Dearest Love,</strong>
+                <br><br>
+                On this special day, I want you to know that you are the most precious gift in my life. 
+                Every moment with you feels like a beautiful dream I never want to wake up from.
+                <br><br>
+                Thank you for being my sunshine on cloudy days, my strength when I'm weak, 
+                and my greatest joy in this world. I love you more than words can ever express.
+            </p>
+        </div>
+
+        <!-- Birthday Wishes Section -->
+        <div class="wishes-section">
+            <div class="wishes-title">✨ Birthday Wishes for You ✨</div>
+            
+            <div class="wish-card">
+                🎈 May your day be filled with laughter, love, and all the things that make you smile!
+            </div>
+            
+            <div class="wish-card">
+                🌟 You deserve all the happiness in the world today and always!
+            </div>
+            
+            <div class="wish-card">
+                💖 May this year bring you endless joy, success, and beautiful memories!
+            </div>
+            
+            <div class="wish-card">
+                🎂 I hope all your birthday wishes come true, especially the one about us!
+            </div>
+            
+            <div class="wish-card">
+                🌸 You are more beautiful than ever, inside and out!
+            </div>
+        </div>
+
+        <!-- Lovely Lines Section -->
+        <div class="wishes-section">
+            <div class="wishes-title">💕 Some Things I Want You to Know 💕</div>
+            
+            <div class="wish-card">
+                <strong>🌙</strong> When I look at you, I see my forever.
+            </div>
+            
+            <div class="wish-card">
+                <strong>🦋</strong> You are the reason my heart beats faster.
+            </div>
+            
+            <div class="wish-card">
+                <strong>🌈</strong> Every day with you is a gift I cherish.
+            </div>
+            
+            <div class="wish-card">
+                <strong>💫</strong> You make the world brighter just by being in it.
+            </div>
+            
+            <div class="wish-card">
+                <strong>🎵</strong> Your love is my favorite song, played on repeat.
+            </div>
+            
+            <div class="wish-card">
+                <strong>🌹</strong> I fall in love with you more every single day.
+            </div>
+        </div>
+
+        <!-- Reasons I Love You -->
+        <div class="reasons">
+            <div class="reason-card">✨ You make me smile</div>
+            <div class="reason-card">🌸 Your laugh is my favorite sound</div>
+            <div class="reason-card">🧠 You are so smart</div>
+            <div class="reason-card">❤️ I love you more than code</div>
+            <div class="reason-card">🌟 You inspire me daily</div>
+            <div class="reason-card">💝 Your kindness is endless</div>
+            <div class="reason-card">🎨 You're so creative</div>
+            <div class="reason-card">🤗 You make me feel safe</div>
+            <div class="reason-card">🌺 You're beautiful inside & out</div>
+            <div class="reason-card">💫 You're my best friend</div>
+        </div>
+
+        <div class="music-player">
+            <p>🎵 Playing: "Perfect" - Ed Sheeran</p>
+            <!-- Replace 'song.mp3' with your actual music file -->
+            <audio controls autoplay>
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+        
+        <br><br><br>
+        <p style="font-size: 0.8rem; opacity: 0.6;">Made with ❤️ by [Your Name]</p>
+    </div>
+
+    <!-- Confetti Script -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        function startParty() {
+            // Hide start screen
+            const startScreen = document.getElementById('start-screen');
+            startScreen.style.opacity = '0';
+            setTimeout(() => {
+                startScreen.style.display = 'none';
+            }, 1000);
+
+            // Show main content
+            const content = document.getElementById('main-content');
+            content.style.opacity = '1';
+
+            // Play Confetti
+            launchConfetti();
+        }
+
+        function launchConfetti() {
+            var duration = 15 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                // Since particles fall down, start a bit higher than random
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
